@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cubo isométrico (modelo 3D) con trazos de plano en una cara -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="2.5"
+        android:scaleY="2.5"
+        android:translateX="24"
+        android:translateY="24">
+        <path
+            android:fillColor="#24F5A524"
+            android:pathData="M12,2.5l8.5,4.75v9.5L12,21.5l-8.5,-4.75v-9.5L12,2.5z"
+            android:strokeColor="#F5A524"
+            android:strokeLineJoin="round"
+            android:strokeWidth="1.6" />
+        <path
+            android:pathData="M3.5,7.25L12,12l8.5,-4.75M12,12v9.5"
+            android:strokeColor="#F5A524"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="1.6" />
+        <path
+            android:pathData="M14.6,13.6v5.2M17.4,12v5.2"
+            android:strokeAlpha="0.75"
+            android:strokeColor="#F5A524"
+            android:strokeLineCap="round"
+            android:strokeWidth="1.1" />
+    </group>
+</vector>

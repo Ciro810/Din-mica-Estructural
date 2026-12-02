@@ -1,0 +1,48 @@
+name: Visor CAD (APK)
+
+on:
+  push:
+    paths:
+      - 'visor-cad/**'
+      - '.github/workflows/visor-cad-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: visor-cad/web/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Pruebas de la capa web
+        working-directory: visor-cad/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm test
+
+      - name: Compilar APK
+        working-directory: visor-cad/android
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Renombrar APK
+        run: cp visor-cad/android/app/build/outputs/apk/release/app-release.apk VisorCAD.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VisorCAD-apk
+          path: VisorCAD.apk
+          if-no-files-found: error

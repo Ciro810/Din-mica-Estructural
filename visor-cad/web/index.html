@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1317" />
+    <meta name="color-scheme" content="dark" />
+    <title>Visor CAD</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="appbar">
+        <button id="btn-back" class="icon-btn" aria-label="Volver" hidden></button>
+        <div id="appbar-mark" aria-hidden="true"></div>
+        <div id="appbar-titles">
+          <div id="doc-title">Visor CAD</div>
+          <div id="doc-sub">IFC · DWG · DXF → PDF</div>
+        </div>
+        <button id="btn-info" class="icon-btn" aria-label="Información del archivo" hidden></button>
+      </header>
+
+      <main id="stage">
+        <section id="home"></section>
+        <section id="viewer" hidden>
+          <div id="viewport"></div>
+          <div id="measure-bar" hidden></div>
+          <div id="fabs"></div>
+          <div id="hint" hidden></div>
+        </section>
+      </main>
+
+      <nav id="toolbar" hidden></nav>
+    </div>
+
+    <div id="sheet-backdrop" hidden></div>
+    <aside id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div id="sheet-head">
+        <div id="sheet-title"></div>
+        <div id="sheet-actions"></div>
+        <button id="sheet-close" class="icon-btn" aria-label="Cerrar"></button>
+      </div>
+      <div id="sheet-body"></div>
+    </aside>
+
+    <div id="busy" hidden>
+      <div id="busy-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <div id="busy-text"></div>
+        <div id="busy-bar" hidden><div id="busy-fill"></div></div>
+      </div>
+    </div>
+    <div id="toast" hidden role="status"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

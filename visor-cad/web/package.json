@@ -1,0 +1,26 @@
+{
+  "name": "visor-cad-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Visor IFC / DWG / DXF con exportación a PDF (capa web que se empaqueta dentro del APK)",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "metrics": "node scripts/gen-font-metrics.mjs"
+  },
+  "dependencies": {
+    "@mlightcad/libredwg-web": "^0.9.7",
+    "jspdf": "^4.2.1",
+    "three": "^0.187.0",
+    "web-ifc": "^0.0.81"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
