@@ -11,3 +11,6 @@ android/.kotlin/
 android/.idea/
 *.iml
 .DS_Store
+
+# APK compilados (se descargan de GitHub Actions o se generan con Gradle)
+*.apk
